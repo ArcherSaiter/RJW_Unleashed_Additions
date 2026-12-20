@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Defs>
+	<!--
+		Gonad sizing serums. All four are drug-lab crafts: ParentName MakeableDrugPillBase (so they sit in the Drugs
+		category, carry CompProperties_Forbiddable and are taken like a pill), recipeUsers DrugLab, researchPrerequisite
+		LewdChemistry - the Framework's own lewd-chemistry node, which is what unlocks the aphrodisiac fertilizer these
+		serums consume, so no colony can hold a serum it could never have supplied an ingredient for.
+
+		Every one of them also carries CompProperties_Drug, and that is not decoration: because they declare a drugCategory
+		they are picked up by DrugPolicy.InitializeIfNeeded, which sorts its entries with
+		drug.GetCompProperties<CompProperties_Drug>().listOrder - a null comp there throws an InvalidOperationException during
+		game boot, before the first screen. They stay deliberately non-addictive (no addictiveness, no chemical, no overdose
+		offset), following Core's penoxycyline and Anomaly's serums: they appear in the drug policy list as ordinary
+		permitted drugs, and nothing else.
+
+		A serum creates nothing: Gonadz Reloaded keeps each testicle and ovary as its own hediff whose severity *is* its
+		size, and our outcome doer only nudges that number through Gonadz' public API (see Source/RJWADD_GonadSerums.cs).
+		Dose size there is the average gap between the organ's ordinary size tiers, floored at 0.15; Gonadz clamps both
+		ends of the ladder, so doses walk up and down instead of running off the scale.
+
+		Secondary effects stay deliberately light - one hediff per serum, mirroring its strongest ingredient:
+		the wastepack pair leaves ToxicBuildup 0.15 (and a cracked vial leaks tox gas), the fertilizer pair leaves
+		AphrodisiacFertilizerHigh 0.20, which opens as the pumped-up stage and decays out within a day.
+
+		MayRequire gates: all four on Gonadz + Framework; the withering pair additionally on Biotech for its Wastepack
+		ingredient. Without Gonadz nothing in this mod is reachable, so the assembly stays inert.
+	-->
+
+	<!-- ==================== testicle withering serum ==================== -->
+	<ThingDef ParentName="MakeableDrugPillBase" MayRequire="RJW.GonadzReloaded,rjw.unleashed.framework,Ludeon.RimWorld.Biotech">
+		<defName>RJWADD_Serum_TesticleWithering</defName>
+		<label>testicle withering serum</label>
+		<description>A slim vial of murky green fluid, distilled from a toxic wastepack. Taken, it shrinks the user's testicles; each dose shrinks them further, down to a pair of small, nearly vestigial organs at worst. The rest of the body settles around them - less seed, fainter musk, and a slack sack that no longer knocks when they walk.\n\nThe poison that drives the shrinking is not free: it leaves a faint toxic residue in the bloodstream, and a cracked vial leaks tox gas.</description>
+		<descriptionHyperlinks>
+			<ThingDef>Wastepack</ThingDef>
+			<HediffDef>ToxicBuildup</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Serum/RJWADD_GonadSerums/TesticleWithering</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.8</drawSize>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<MarketValue>150</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<recipeMaker>
+			<researchPrerequisite>LewdChemistry</researchPrerequisite>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<workAmount>900</workAmount>
+			<displayPriority>1800</displayPriority>
+		</recipeMaker>
+		<costList>
+			<Wastepack>1</Wastepack>
+			<UF_Solution_Fertilizer>1</UF_Solution_Fertilizer>
+		</costList>
+		<comps>
+			<!-- Not addictive: no chemical, no overdose range. listOrder only, so the drug policy can sort it. -->
+			<li Class="CompProperties_Drug">
+				<listOrder>150</listOrder>
+			</li>
+			<li Class="CompProperties_GasOnDamage">
+				<type>ToxGas</type>
+				<damageFactor>4</damageFactor>
+			</li>
+		</comps>
+		<ingestible>
+			<preferability>NeverForNutrition</preferability>
+			<maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+			<defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed</foodType>
+			<baseIngestTicks>100</baseIngestTicks>
+			<chairSearchRadius>0</chairSearchRadius>
+			<ingestSound>Ingest_Pill</ingestSound>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Take {0}</ingestCommandString>
+			<ingestReportString>Taking {0}.</ingestReportString>
+			<outcomeDoers>
+				<li Class="RJW_Unleashed_Additions.RJWADD_IngestionOutcomeDoer_GonadResize">
+					<testicles>true</testicles>
+					<shrink>true</shrink>
+				</li>
+				<!-- The wastepack half of the brew, kept to a light residue. -->
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>ToxicBuildup</hediffDef>
+					<severity>0.15</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+	</ThingDef>
+
+	<!-- ==================== testicle growth serum ==================== -->
+	<ThingDef ParentName="MakeableDrugPillBase" MayRequire="RJW.GonadzReloaded,rjw.unleashed.framework">
+		<defName>RJWADD_Serum_TesticleGrowth</defName>
+		<label>testicle growth serum</label>
+		<description>A slim vial of blue fluid, brewed from aphrodisiac fertilizer. Taken, it swells the user's testicles; each dose swells them further, and everything below the waist follows - heavier seed, stronger musk, a sack that swings, drags on the thighs and given enough doses can even be sat on.\n\nTaking it also leaves a faint bloom of the fertilizer's own effect: the user grows restless for company for a day or so.</description>
+		<descriptionHyperlinks>
+			<ThingDef>UF_Solution_Fertilizer</ThingDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Serum/RJWADD_GonadSerums/TesticleGrowth</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.8</drawSize>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<MarketValue>120</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<recipeMaker>
+			<researchPrerequisite>LewdChemistry</researchPrerequisite>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<workAmount>600</workAmount>
+			<displayPriority>1800</displayPriority>
+		</recipeMaker>
+		<costList>
+			<UF_Solution_Fertilizer>1</UF_Solution_Fertilizer>
+		</costList>
+		<comps>
+			<!-- Not addictive: no chemical, no overdose range. listOrder only, so the drug policy can sort it. -->
+			<li Class="CompProperties_Drug">
+				<listOrder>130</listOrder>
+			</li>
+		</comps>
+		<ingestible>
+			<preferability>NeverForNutrition</preferability>
+			<maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+			<defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed</foodType>
+			<baseIngestTicks>100</baseIngestTicks>
+			<chairSearchRadius>0</chairSearchRadius>
+			<ingestSound>Ingest_Pill</ingestSound>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Take {0}</ingestCommandString>
+			<ingestReportString>Taking {0}.</ingestReportString>
+			<outcomeDoers>
+				<li Class="RJW_Unleashed_Additions.RJWADD_IngestionOutcomeDoer_GonadResize">
+					<testicles>true</testicles>
+				</li>
+				<!-- The fertilizer half of the brew, kept to a light bloom. -->
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>AphrodisiacFertilizerHigh</hediffDef>
+					<severity>0.20</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+	</ThingDef>
+
+	<!-- ==================== ovary withering serum ==================== -->
+	<ThingDef ParentName="MakeableDrugPillBase" MayRequire="RJW.GonadzReloaded,rjw.unleashed.framework,Ludeon.RimWorld.Biotech">
+		<defName>RJWADD_Serum_OvaryWithering</defName>
+		<label>ovary withering serum</label>
+		<description>A slim vial of black fluid, distilled from a toxic wastepack. Taken, it shrinks the user's ovaries; each dose shrinks them further, until breeding capacity dwindles toward nothing and the body stops spending itself on eggs at all.\n\nThe poison that drives the shrinking is not free: it leaves a faint toxic residue in the bloodstream, and a cracked vial leaks tox gas.</description>
+		<descriptionHyperlinks>
+			<ThingDef>Wastepack</ThingDef>
+			<HediffDef>ToxicBuildup</HediffDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Serum/RJWADD_GonadSerums/OvaryWithering</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.8</drawSize>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<MarketValue>150</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<recipeMaker>
+			<researchPrerequisite>LewdChemistry</researchPrerequisite>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<workAmount>900</workAmount>
+			<displayPriority>1800</displayPriority>
+		</recipeMaker>
+		<costList>
+			<Wastepack>1</Wastepack>
+			<UF_Solution_Fertilizer>1</UF_Solution_Fertilizer>
+		</costList>
+		<comps>
+			<!-- Not addictive: no chemical, no overdose range. listOrder only, so the drug policy can sort it. -->
+			<li Class="CompProperties_Drug">
+				<listOrder>160</listOrder>
+			</li>
+			<li Class="CompProperties_GasOnDamage">
+				<type>ToxGas</type>
+				<damageFactor>4</damageFactor>
+			</li>
+		</comps>
+		<ingestible>
+			<preferability>NeverForNutrition</preferability>
+			<maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+			<defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed</foodType>
+			<baseIngestTicks>100</baseIngestTicks>
+			<chairSearchRadius>0</chairSearchRadius>
+			<ingestSound>Ingest_Pill</ingestSound>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Take {0}</ingestCommandString>
+			<ingestReportString>Taking {0}.</ingestReportString>
+			<outcomeDoers>
+				<li Class="RJW_Unleashed_Additions.RJWADD_IngestionOutcomeDoer_GonadResize">
+					<testicles>false</testicles>
+					<shrink>true</shrink>
+				</li>
+				<!-- The wastepack half of the brew, kept to a light residue. -->
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>ToxicBuildup</hediffDef>
+					<severity>0.15</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+	</ThingDef>
+
+	<!-- ==================== ovary growth serum ==================== -->
+	<ThingDef ParentName="MakeableDrugPillBase" MayRequire="RJW.GonadzReloaded,rjw.unleashed.framework">
+		<defName>RJWADD_Serum_OvaryGrowth</defName>
+		<label>ovary growth serum</label>
+		<description>A slim vial of pink-violet fluid, brewed from aphrodisiac fertilizer. Taken, it plumps the user's ovaries; each dose plumps them further, so more eggs ripen per cycle and the urge to breed tightens with them.\n\nTaking it also leaves a faint bloom of the fertilizer's own effect: the user grows restless for company for a day or so.</description>
+		<descriptionHyperlinks>
+			<ThingDef>UF_Solution_Fertilizer</ThingDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Serum/RJWADD_GonadSerums/OvaryGrowth</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.8</drawSize>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<MarketValue>120</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<recipeMaker>
+			<researchPrerequisite>LewdChemistry</researchPrerequisite>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<workAmount>600</workAmount>
+			<displayPriority>1800</displayPriority>
+		</recipeMaker>
+		<costList>
+			<UF_Solution_Fertilizer>1</UF_Solution_Fertilizer>
+		</costList>
+		<comps>
+			<!-- Not addictive: no chemical, no overdose range. listOrder only, so the drug policy can sort it. -->
+			<li Class="CompProperties_Drug">
+				<listOrder>140</listOrder>
+			</li>
+		</comps>
+		<ingestible>
+			<preferability>NeverForNutrition</preferability>
+			<maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+			<defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed</foodType>
+			<baseIngestTicks>100</baseIngestTicks>
+			<chairSearchRadius>0</chairSearchRadius>
+			<ingestSound>Ingest_Pill</ingestSound>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Take {0}</ingestCommandString>
+			<ingestReportString>Taking {0}.</ingestReportString>
+			<outcomeDoers>
+				<li Class="RJW_Unleashed_Additions.RJWADD_IngestionOutcomeDoer_GonadResize">
+					<testicles>false</testicles>
+				</li>
+				<!-- The fertilizer half of the brew, kept to a light bloom. -->
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>AphrodisiacFertilizerHigh</hediffDef>
+					<severity>0.20</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+	</ThingDef>
+</Defs>

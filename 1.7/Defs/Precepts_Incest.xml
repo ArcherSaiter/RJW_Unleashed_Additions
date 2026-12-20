@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- Precepts -->
+<!--  <PreceptDef MayRequire="rjw.sexperience.ideology">
+    <defName>Incestuos_Preferred</defName>
+    <issue>Incestuos</issue>
+    <label>preferred</label>
+    <description>Incest is advantageous and should be preferred, but other relationships are still acceptable.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>1000</displayOrderInImpact>
+    <defaultSelectionWeight>100</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>RSI_IncestuosMarriage</eventDef>
+        <thought>IncestuosMarriage_Approved</thought>
+      </li>
+	  <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>RSI_CloseRelativeMarriage</eventDef>
+        <thought>IncestuosMarriage_Approved_Close</thought>
+      </li>
+      <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>RSI_IncestuosMarriage</eventDef>
+        <thought>Sex_Know_IncestMarriage_Approved</thought>
+      </li>
+      <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>RSI_IncestuosSex</eventDef>
+        <thought>Sex_Know_Incest_Approved_Close</thought>
+      </li>
+	  <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>RSI_CloseRelativeSex</eventDef>
+        <thought>Sex_Know_Incest_Approved</thought>
+      </li>
+      <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>RSI_NonIncestuosMarriage</eventDef>
+        <thought>Sex_Know_IncestMarriage_Violated_Ok</thought>
+      </li>
+      <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>RSI_NonIncestuosSex</eventDef>
+        <thought>Sex_Know_Incest_Violated_Minor</thought>
+      </li>
+	  <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>RSI_NonIncestuosMarriage</eventDef>
+        <thought>NonIncestuosMarriage_Ok</thought>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="RJWSexperience.Ideology.Precepts.DefExtension_Incest">
+        <allowManualRomanceOnlyFor>
+          <li>CloseRelative</li>
+          <li>FarRelative</li>
+          <li>NotRelated</li>
+        </allowManualRomanceOnlyFor>
+        <bloodRelationDegreeRomanceFactors>
+          <li>
+            <bloodRelationDegree>CloseRelative</bloodRelationDegree>
+            <romanceChanceFactor>1</romanceChanceFactor>
+          </li>
+          <li>
+            <bloodRelationDegree>FarRelative</bloodRelationDegree>
+            <romanceChanceFactor>1</romanceChanceFactor>
+          </li>
+          <li>
+            <bloodRelationDegree>NotRelated</bloodRelationDegree>
+            <romanceChanceFactor>0.75</romanceChanceFactor>
+          </li>
+        </bloodRelationDegreeRomanceFactors>
+      </li>
+    </modExtensions>
+  </PreceptDef>-->
+
+  <!-- Thoughts -->
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>IncestuosMarriage_Approved</defName>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+	<nullifyingPrecepts>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>blessed</label>
+        <description>Our marriage is blessed and everyone wishes us the best.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>IncestuosMarriage_Approved_Close</defName>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+	<nullifyingPrecepts>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>pureblood marriage</label>
+        <description>Our marriage is truly pure and our family will be supreme.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>Sex_Know_Incest_Approved</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Nymphomaniac</li>
+	  <li>Psychopath</li>
+    </nullifyingTraits>
+	<nullifyingPrecepts>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>incest</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>Sex_Know_Incest_Approved_Close</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Nymphomaniac</li>
+	  <li>Psychopath</li>
+    </nullifyingTraits>
+	<nullifyingPrecepts>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>close incest</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>Sex_Know_IncestMarriage_Approved</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+	<nullifyingPrecepts>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>incest</label>
+        <baseOpinionOffset>20</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>Sex_Know_Incest_Violated_Minor</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+    <nullifyingPrecepts>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>non-incestuous sex</label>
+        <baseOpinionOffset>-3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>Sex_Know_IncestMarriage_Violated_Ok</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>300</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Nymphomaniac</li>
+    </nullifyingTraits>
+    <nullifyingPrecepts>
+      <li>Incestuos_Disapproved_CloseOnly</li>
+      <li>Incestuos_Disapproved</li>
+      <li>Incestuos_Forbidden</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>non-incestuous marriage</label>
+        <baseOpinionOffset>-3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>NonIncestuosMarriage_Ok</defName>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+	<nullifyingPrecepts>
+      <li>Incestuos_IncestOnly</li>
+    </nullifyingPrecepts>
+    <stages>
+      <li>
+        <label>non-incestuous marriage</label>
+        <description>It's nice to be a family now. I just wish we were relatives.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+</Defs>

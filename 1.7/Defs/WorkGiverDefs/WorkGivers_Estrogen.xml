@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<WorkGiverDef>
+		<defName>RJWADD_CollectEquineUrine</defName>
+		<label>collect mare urine</label>
+		<giverClass>RJW_Unleashed_Additions.WorkGiver_CollectEquineUrine</giverClass>
+		<workType>Handling</workType>
+		<verb>collect urine from</verb>
+		<gerund>collecting urine from</gerund>
+		<priorityInType>88</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+
+</Defs>

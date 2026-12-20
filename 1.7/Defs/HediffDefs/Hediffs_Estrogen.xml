@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Immediate visible feedback on every injection (lasts 1 day) -->
+	<HediffDef MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_EstrogenSurge</defName>
+		<hediffClass>HediffWithComps</hediffClass>
+		<label>estrogen surge</label>
+		<description>A warm rush of exogenous estrogen circulating through the bloodstream, flushing the skin and sensitizing the body.</description>
+		<defaultLabelColor>(1.0, 0.55, 0.8)</defaultLabelColor>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<maxSeverity>1.0</maxSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-1.0</severityPerDay>
+				<showHoursToRecover>true</showHoursToRecover>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<SexFrequency>0.15</SexFrequency>
+					<Vulnerability>0.10</Vulnerability>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Female counterpart to RJW_Unleashed_Femboification, inheriting stages & VEF toggle compatibility -->
+	<HediffDef MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes" ParentName="RJW_Unleashed_TransformationBase">
+		<defName>RJWADD_Hyperfeminization</defName>
+		<label>hyperfeminization</label>
+		<description>This person's body is overflowing with feminizing hormones, amplifying their curves, fertility, and seductive allure.</description>
+	</HediffDef>
+
+</Defs>

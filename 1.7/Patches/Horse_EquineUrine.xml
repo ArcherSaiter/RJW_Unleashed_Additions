@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationConditional" MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<xpath>Defs/ThingDef[defName="Horse"]/comps</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Horse"]/comps</xpath>
+			<value>
+				<li Class="RJW_Unleashed_Additions.CompProperties_EquineUrine">
+					<urineDef>RJWADD_HorseUrine</urineDef>
+					<urineIntervalDays>2</urineIntervalDays>
+					<pregnantUrineIntervalDays>1</pregnantUrineIntervalDays>
+					<urineAmount>5</urineAmount>
+					<femaleOnly>true</femaleOnly>
+				</li>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Horse"]</xpath>
+			<value>
+				<comps>
+					<li Class="RJW_Unleashed_Additions.CompProperties_EquineUrine">
+						<urineDef>RJWADD_HorseUrine</urineDef>
+						<urineIntervalDays>2</urineIntervalDays>
+						<pregnantUrineIntervalDays>1</pregnantUrineIntervalDays>
+						<urineAmount>5</urineAmount>
+						<femaleOnly>true</femaleOnly>
+					</li>
+				</comps>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

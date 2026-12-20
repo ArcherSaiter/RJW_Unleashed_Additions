@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- ==================== Mare Urine ==================== -->
+	<ThingDef ParentName="ResourceBase" MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_HorseUrine</defName>
+		<label>mare urine</label>
+		<description>Freshly collected urine from an adult mare, naturally rich in equine conjugated estrogens—especially when collected from a pregnant mare. Unrefined and foul-smelling, it spoils quickly unless refrigerated, but can be distilled at a drug lab into estrogen concentrate.</description>
+		<graphicData>
+			<texPath>Things/Item/Resource/RJWADD_Estrogen/HorseUrine</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<stackLimit>75</stackLimit>
+		<healthAffectsPrice>false</healthAffectsPrice>
+		<tickerType>Rare</tickerType>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<MarketValue>1.5</MarketValue>
+			<Mass>0.03</Mass>
+			<Flammability>0.2</Flammability>
+			<DeteriorationRate>2.0</DeteriorationRate>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>10</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+		</comps>
+		<thingCategories>
+			<li>ResourcesRaw</li>
+		</thingCategories>
+	</ThingDef>
+
+	<!-- ==================== Estrogen Concentrate ==================== -->
+	<ThingDef ParentName="ResourceBase" MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_EstrogenConcentrate</defName>
+		<label>estrogen concentrate</label>
+		<description>Purified crystalline estrogen extracted either from distilled mare urine or synthesized from neutroamine and medicinal herbs. Shelf-stable and ready to be compounded into injectable hormone syringes at a drug lab.</description>
+		<graphicData>
+			<texPath>Things/Item/Resource/RJWADD_Estrogen/EstrogenConcentrate</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<stackLimit>75</stackLimit>
+		<healthAffectsPrice>false</healthAffectsPrice>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<MarketValue>22</MarketValue>
+			<Mass>0.03</Mass>
+			<Flammability>0.5</Flammability>
+			<DeteriorationRate>1.0</DeteriorationRate>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+	</ThingDef>
+
+	<!-- ==================== Estrogen Syringe ==================== -->
+	<ThingDef ParentName="MakeableDrugBase" MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_EstrogenSyringe</defName>
+		<label>estrogen syringe</label>
+		<description>A sterile medical syringe loaded with concentrated feminizing hormones. Its effects depend on the recipient's sex:\n\n- Males experience progressive femboification—softening their build, suppressing facial hair, feminizing their appearance, and awakening submissive, breedable traits.\n- Females experience progressive hyperfeminization—enhancing curves, fertility, libido, fluid output, and pheromonal allure.\n\nA single injection produces an immediate hormonal surge, while repeated doses drive lasting genetic transformation.</description>
+		<descriptionHyperlinks>
+			<HediffDef>RJWADD_EstrogenSurge</HediffDef>
+			<HediffDef>RJW_Unleashed_Femboification</HediffDef>
+			<HediffDef>RJWADD_Hyperfeminization</HediffDef>
+			<GeneDef>RJW_Unleashed_Femboifier</GeneDef>
+			<GeneDef>RJWADD_Hyperfeminizer</GeneDef>
+		</descriptionHyperlinks>
+		<graphicData>
+			<texPath>Things/Item/Drug/RJWADD_Estrogen/EstrogenSyringe</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.85</drawSize>
+		</graphicData>
+		<rotatable>false</rotatable>
+		<techLevel>Industrial</techLevel>
+		<statBases>
+			<WorkToMake>500</WorkToMake>
+			<MarketValue>40</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<recipeMaker>
+			<researchPrerequisite>DrugProduction</researchPrerequisite>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<displayPriority>1810</displayPriority>
+		</recipeMaker>
+		<costList>
+			<RJWADD_EstrogenConcentrate>1</RJWADD_EstrogenConcentrate>
+			<Steel>1</Steel>
+		</costList>
+		<comps>
+			<!-- Non-addictive: listOrder only so DrugPolicy.InitializeIfNeeded can sort safely. -->
+			<li Class="CompProperties_Drug">
+				<listOrder>170</listOrder>
+			</li>
+		</comps>
+		<ingestible>
+			<preferability>NeverForNutrition</preferability>
+			<maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+			<defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed, Fluid</foodType>
+			<baseIngestTicks>80</baseIngestTicks>
+			<chairSearchRadius>0</chairSearchRadius>
+			<ingestSound>Ingest_Inject</ingestSound>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestHoldOffsetStanding>
+				<northDefault>
+					<offset>(0.18,0,0)</offset>
+				</northDefault>
+			</ingestHoldOffsetStanding>
+			<ingestCommandString>Inject {0}</ingestCommandString>
+			<ingestReportString>Injecting {0}.</ingestReportString>
+			<useEatingSpeedStat>false</useEatingSpeedStat>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>RJWADD_EstrogenSurge</hediffDef>
+					<severity>1.0</severity>
+				</li>
+				<li Class="RJW_Unleashed_Additions.RJWADD_IngestionOutcomeDoer_Estrogen">
+					<severityPerDose>0.32</severityPerDose>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+	</ThingDef>
+
+</Defs>

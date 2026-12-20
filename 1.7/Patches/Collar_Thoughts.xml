@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Simple Slavery Collars</li>
+		</mods>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThoughtDef[defName="EnslavedThought"]/nullifyingTraits</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>Defs/ThoughtDef[defName="EnslavedThought"]/nullifyingTraits</xpath>
+				<value>
+					<li>Masochist</li>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThoughtDef[defName="EnslavedThought"]</xpath>
+				<value>
+					<nullifyingTraits>
+						<li>Masochist</li>
+					</nullifyingTraits>
+				</value>
+			</nomatch>
+		</match>
+	</Operation>
+</Patch>

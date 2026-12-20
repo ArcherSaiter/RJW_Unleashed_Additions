@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Female counterpart to RJW_Unleashed_Femboifier -->
+	<GeneDef ParentName="TDiseaseBase" MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes,Ludeon.RimWorld.Biotech">
+		<defName>RJWADD_Hyperfeminizer</defName>
+		<label>Hyperfeminizer</label>
+		<description>Carriers of this gene slowly amplify the feminine traits, fertility, and sensuality of their female sexual partners.</description>
+		<iconPath>UI/Icons/Genes/RJWADD_Hyperfeminizer</iconPath>
+		<biostatCpx>3</biostatCpx>
+		<biostatMet>0</biostatMet>
+		<displayOrderInCategory>54</displayOrderInCategory>
+		<modExtensions>
+			<li Class="RJW_Genes.ImmunityAgainstGenesExtension">
+				<givesImmunityAgainst>
+					<li>RJWADD_Hyperfeminizer</li>
+				</givesImmunityAgainst>
+			</li>
+			<li Class="RJW_Genes.HediffIncreaseOnSexExtension">
+				<hediffDef>RJWADD_Hyperfeminization</hediffDef>
+				<canCreateHediff>true</canCreateHediff>
+				<severityIncrease>0.1</severityIncrease>
+				<applicationChance>1.00</applicationChance>
+				<applicableForWomen>true</applicableForWomen>
+				<applicableForMen>false</applicableForMen>
+				<requiresPenetrativeSex>false</requiresPenetrativeSex>
+			</li>
+			<li Class="RJW_Genes.GeneAlteringExtension">
+				<majorGenes>
+					<li>Fertile</li>
+					<li>Beauty_Pretty</li>
+					<li>rjw_genes_basic_rut</li>
+					<li MayRequire="rjw.menstruation">Menstruation_FullEstrus</li>
+					<li MayRequire="rjw.menstruation">Menstruation_QuadOvulation</li>
+				</majorGenes>
+				<minorGenes>
+					<li>Delicate</li>
+					<li>MeleeDamage_Weak</li>
+					<li>Libido_High</li>
+					<li>Hair_LongOnly</li>
+					<li>rjw_genes_aphrodisiac_pheromones</li>
+					<li>RJW_Traits_Pliable_Gene</li>
+					<li MayRequire="rjw.menstruation">Menstruation_NoBleeding</li>
+				</minorGenes>
+				<minorApplicationChance>0.75</minorApplicationChance>
+				<majorApplicationChance>0.35</majorApplicationChance>
+			</li>
+		</modExtensions>
+	</GeneDef>
+
+</Defs>

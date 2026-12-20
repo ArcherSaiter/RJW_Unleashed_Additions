@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThoughtDef[defName="HateMyRapist"]/stages/li/baseOpinionOffset</xpath>
+					<value>
+						<baseOpinionOffset>-100</baseOpinionOffset>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThoughtDef[defName="KindaLikeMyRapist"]/stages/li/baseOpinionOffset</xpath>
+					<value>
+						<baseOpinionOffset>5</baseOpinionOffset>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThoughtDef[defName="BloodlustStoleSomeLovin"]/stages/li/baseMoodEffect</xpath>
+					<value>
+						<baseMoodEffect>10</baseMoodEffect>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThoughtDef[defName="MasochistGotRaped"]/stages/li/baseMoodEffect</xpath>
+					<value>
+						<baseMoodEffect>5</baseMoodEffect>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThoughtDef[defName="MasochistGotAnalRaped"]/stages/li/baseMoodEffect</xpath>
+					<value>
+						<baseMoodEffect>7</baseMoodEffect>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThoughtDef[defName="MasochistGotAnalRapedByFemale"]/stages/li/baseMoodEffect</xpath>
+					<value>
+						<baseMoodEffect>8</baseMoodEffect>
+					</value>
+				</li>
+			</operations>
+	</Operation>
+</Patch>

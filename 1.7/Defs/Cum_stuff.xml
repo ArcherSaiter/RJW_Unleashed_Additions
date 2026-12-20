@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ChemicalDef MayRequire="vegapnk.cumpilation">
+		<defName>Cum</defName>
+		<label>cum</label>
+		<addictionHediff>CumAddiction</addictionHediff>
+		<toleranceHediff>CumTolerance</toleranceHediff>
+		<generateAddictionGenes>true</generateAddictionGenes>
+	</ChemicalDef>
+
+	<NeedDef ParentName="DrugAddictionNeedBase" MayRequire="vegapnk.cumpilation">
+		<defName>Chemical_Cum</defName>
+		<needClass>Need_Chemical</needClass>
+		<label>cum</label>
+		<description>Addicted to cum.</description>
+		<listPriority>10</listPriority>
+	</NeedDef>
+
+	<HediffDef ParentName="DrugToleranceBase" MayRequire="vegapnk.cumpilation">
+		<defName>CumTolerance</defName>
+		<label>cum tolerance</label>
+		<description>More likely to get addicted to cum.</description>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.020</severityPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="AddictionBase" MayRequire="vegapnk.cumpilation">
+		<defName>CumAddiction</defName>
+		<hediffClass>Hediff_Addiction</hediffClass>
+		<label>Cum addiction</label>
+		<description>Addicted to cum.</description>
+		<chemicalNeed>Chemical_Cum</chemicalNeed>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.1</severityPerDay>
+				<showDaysToRecover>true</showDaysToRecover>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<SexSatisfaction>0.25</SexSatisfaction>
+					<SexFrequency>0.25</SexFrequency>
+					<Vulnerability>0.5</Vulnerability>
+				</statOffsets>
+			</li>
+			<li>
+				<label>withdrawal</label>
+				<statOffsets>
+					<SexFrequency>0.5</SexFrequency>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<ThoughtDef MayRequire="vegapnk.cumpilation">
+		<defName>CumWithdrawal</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>CumAddiction</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<visible>false</visible>
+			</li>
+			<li>
+				<label>cum withdrawal</label>
+				<description>I need it.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

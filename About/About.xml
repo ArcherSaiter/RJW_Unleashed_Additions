@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>RJW_Unleashed_Additions</name>
+	<author>ArcherSaiter</author>
+	<modVersion>1.1.0</modVersion>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<packageId>archersaiter.rjw.unleashed.additions</packageId>
+	<description>
+Gonad sizing serums: four drug-lab crafts that resize the gonads a pawn already has, through Gonadz Reloaded's own size API.
+
+- testicle withering serum
+- testicle growth serum
+- ovary withering serum
+- ovary growth serum
+
+Each dose moves every testicle (or ovary) the user has by that def's average ordinary size-tier gap, never less than 0.15; Gonadz clamps between micro and the pawn's allowed maximum. All four craft at the drug lab under the Framework's lewd chemistry research.
+
+Estrogen production chain:
+- Mare urine (extracted from tame adult female horses via Handling; pregnant mares yield twice as often) distilled at the drug lab, OR synthetic phytoestrogen brewed from neutroamine + herbal medicine under Lewd Chemistry, yields estrogen concentrate.
+- Estrogen concentrate + steel crafts an injectable estrogen syringe at the drug lab.
+- Male pawns receive femboification progression and traits/genes (from RJW_Unleashed_Traits and RJW Genes); female pawns receive hyperfeminization progression and matching feminine/fertility genes.
+
+Hyperfeminiser transformer gene: Progressively applies a set of genes to females subjected to its effects either through sex or estrogen.
+
+Requires: RimJobWorld, RJW Unleashed Framework, RJW_Unleashed_Traits, RJW Genes. Optional: Gonadz Reloaded (RJW.GonadzReloaded) for gonad sizing serums.
+
+Also bundles Archer's assorted patches (merged from archersaiter.rjw.patches.assorted): the cum chemical with its addiction need/hediffs/thoughts and addiction genes, cumpilation drug comp, fertilin craving patches, Simple Slavery Collars thought nullification for Masochists, and the Sexperience Ideology incest + genital-size precepts with their thoughts. All patches are optional.
+
+Also supplies Sex Skill Icons for 'WVC - Xenotypes and Genes' auto-generated genes.
+	</description>
+	<modDependencies>
+		<li>
+			<packageId>rim.job.world</packageId>
+			<displayName>RimJobWorld</displayName>
+			<downloadUrl>https://www.loverslab.com/files/file/7257-rimjobworld/</downloadUrl>
+		</li>
+		<li>
+			<packageId>rjw.unleashed.framework</packageId>
+			<displayName>RJW Unleashed Framework</displayName>
+		</li>
+		<li>
+			<packageId>archersaiter.rjw.traits</packageId>
+			<displayName>RJW_Unleashed_Traits</displayName>
+			<downloadUrl>https://github.com/ArcherSaiter/RJW_Unleashed_Traits</downloadUrl>
+		</li>
+		<li>
+			<packageId>Vegapnk.rjw.genes</packageId>
+			<displayName>RJW Genes</displayName>
+			<downloadUrl>https://github.com/vegapnk/RJW-Genes</downloadUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>rim.job.world</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>rjw.unleashed.framework</li>
+		<li>RJW.GonadzReloaded</li>
+		<li>archersaiter.rjw.traits</li>
+		<li>vegapnk.cumpilation</li>
+		<li>Vegapnk.rjw.genes</li>
+		<li>rjw.menstruation</li>
+		<li>rjw.sexperience.ideology</li>
+		<li>tribeagle.simpleslaverycollars</li>
+	</loadAfter>
+</ModMetaData>

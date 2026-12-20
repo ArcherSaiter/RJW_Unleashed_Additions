@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- ==================== Route 1: Mare Urine Distillation ==================== -->
+	<RecipeDef MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_DistillEstrogenFromUrine</defName>
+		<label>distill estrogen concentrate</label>
+		<description>Extract and purify conjugated estrogens from mare urine into shelf-stable estrogen concentrate.</description>
+		<jobString>Distilling estrogen concentrate.</jobString>
+		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+		<workSkill>Intellectual</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Drug</soundWorking>
+		<workAmount>800</workAmount>
+		<displayPriority>1805</displayPriority>
+		<researchPrerequisite>DrugProduction</researchPrerequisite>
+		<recipeUsers>
+			<li>DrugLab</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Intellectual>4</Intellectual>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>RJWADD_HorseUrine</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>RJWADD_HorseUrine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<RJWADD_EstrogenConcentrate>1</RJWADD_EstrogenConcentrate>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef MayRequire="archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_DistillEstrogenFromUrineBulk</defName>
+		<label>distill estrogen concentrate x4</label>
+		<description>Extract and purify conjugated estrogens from a large batch of mare urine into shelf-stable estrogen concentrate.</description>
+		<jobString>Distilling estrogen concentrate.</jobString>
+		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+		<workSkill>Intellectual</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Drug</soundWorking>
+		<workAmount>2800</workAmount>
+		<displayPriority>1805</displayPriority>
+		<researchPrerequisite>DrugProduction</researchPrerequisite>
+		<recipeUsers>
+			<li>DrugLab</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Intellectual>4</Intellectual>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>RJWADD_HorseUrine</li>
+					</thingDefs>
+				</filter>
+				<count>40</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>RJWADD_HorseUrine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<RJWADD_EstrogenConcentrate>4</RJWADD_EstrogenConcentrate>
+		</products>
+	</RecipeDef>
+
+	<!-- ==================== Route 2: Synthetic Phytoestrogen (Neutroamine + Herbal Meds) ==================== -->
+	<RecipeDef MayRequire="rjw.unleashed.framework,archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_SynthesizeEstrogen</defName>
+		<label>synthesize estrogen concentrate</label>
+		<description>Synthesize concentrated estrogen by reacting neutroamine with phytoestrogens refined from herbal medicine.</description>
+		<jobString>Synthesizing estrogen concentrate.</jobString>
+		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+		<workSkill>Intellectual</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Drug</soundWorking>
+		<workAmount>1000</workAmount>
+		<displayPriority>1806</displayPriority>
+		<researchPrerequisite>LewdChemistry</researchPrerequisite>
+		<recipeUsers>
+			<li>DrugLab</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Intellectual>6</Intellectual>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineHerbal</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Neutroamine</li>
+				<li>MedicineHerbal</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<RJWADD_EstrogenConcentrate>1</RJWADD_EstrogenConcentrate>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef MayRequire="rjw.unleashed.framework,archersaiter.rjw.traits,Vegapnk.rjw.genes">
+		<defName>RJWADD_SynthesizeEstrogenBulk</defName>
+		<label>synthesize estrogen concentrate x4</label>
+		<description>Synthesize a batch of concentrated estrogen by reacting neutroamine with phytoestrogens refined from herbal medicine.</description>
+		<jobString>Synthesizing estrogen concentrate.</jobString>
+		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+		<workSkill>Intellectual</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Drug</soundWorking>
+		<workAmount>3600</workAmount>
+		<displayPriority>1806</displayPriority>
+		<researchPrerequisite>LewdChemistry</researchPrerequisite>
+		<recipeUsers>
+			<li>DrugLab</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Intellectual>6</Intellectual>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>8</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineHerbal</li>
+					</thingDefs>
+				</filter>
+				<count>8</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Neutroamine</li>
+				<li>MedicineHerbal</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<RJWADD_EstrogenConcentrate>4</RJWADD_EstrogenConcentrate>
+		</products>
+	</RecipeDef>
+
+</Defs>

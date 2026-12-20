@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+  <PreceptDef MayRequire="rjw.sexperience.ideology">
+    <defName>GenitalSize_Extreme</defName>
+    <issue>GenitalSize</issue>
+    <description>Average is mediocre and boring. Extreme sizes, huge or tiny, are much more fun.</description>
+    <label>Extreme</label>
+    <impact>High</impact>
+    <displayOrderInIssue>40</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <comps>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>GenitalSize_Extreme</thought>
+      </li>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>GenitalSize_Extreme_Social</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <!-- Thoughts - Mood -->
+
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>GenitalSize_Extreme</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RJWSexperience.Ideology.PreceptWorkers.ThoughtWorker_Precept_GenitalSize</workerClass>
+    <stages>
+      <li>
+        <label>Venerated size (loose fit)</label>
+        <description>My genitals would cause a very loose fit, exceptional in category!</description>
+        <baseMoodEffect>+10</baseMoodEffect>
+      </li>
+	  <li>
+        <label>Appreciated size (loose fit)</label>
+        <description>My genitals are not exceptional, but at least not mediocre.</description>
+        <baseMoodEffect>+5</baseMoodEffect>
+      </li>
+	  <li>
+        <label>Unwanted size (normal)</label>
+        <description>My genitals are nothing special.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>Despised size (average)</label>
+        <description>My genitals are completely mediocre.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+	  <li>
+        <label>Unwanted size (normal)</label>
+        <description>My genitals are nothing special.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>Appreciated size (tight fit)</label>
+        <description>My genitals are not exceptional, but at least not mediocre.</description>
+        <baseMoodEffect>+5</baseMoodEffect>
+      </li>
+      <li>
+        <label>Venerated size (tight fit)</label>
+        <description>My genitals would cause a very tight fit, exceptional in category!</description>
+        <baseMoodEffect>+10</baseMoodEffect>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RJWSexperience.Ideology.ThoughtDefExtension_StageFromValue">
+        <minimumValueforStage>
+          <li>0</li>
+		  <li>0.1</li>
+          <li>0.3</li>
+          <li>0.4</li>
+          <li>0.6</li>
+          <li>0.7</li>
+		  <li>0.9</li>
+        </minimumValueforStage>
+      </li>
+    </modExtensions>
+  </ThoughtDef>
+
+  <!-- Social-Thoughts (Opinion)-->
+
+  <ThoughtDef MayRequire="rjw.sexperience.ideology">
+    <defName>GenitalSize_Extreme_Social</defName>
+    <workerClass>RJWSexperience.Ideology.PreceptWorkers.ThoughtWorker_Precept_GenitalSize_Social</workerClass>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <stages>
+      <li>
+        <label>Favorable Genitalsize</label>
+        <baseOpinionOffset>+5</baseOpinionOffset>
+      </li>
+      <li>
+        <label>Mediocre Genitalsize</label>
+        <baseOpinionOffset>-5</baseOpinionOffset>
+      </li>
+      <li>
+        <label>Favorable Genitalsize</label>
+        <baseOpinionOffset>+5</baseOpinionOffset>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RJWSexperience.Ideology.ThoughtDefExtension_StageFromValue">
+        <minimumValueforStage>
+          <li>0</li>
+          <li>0.3</li>
+          <li>0.7</li>
+        </minimumValueforStage>
+      </li>
+    </modExtensions>
+  </ThoughtDef>
+
+</Defs>

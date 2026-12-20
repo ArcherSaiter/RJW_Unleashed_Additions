@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Cumpilation</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/comps</xpath>
+						<match Class="PatchOperationAdd">
+							<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/comps</xpath>
+								<value>    
+									<li Class="CompProperties_Drug">
+										<chemical>Cum</chemical>
+										<addictiveness>0.050</addictiveness>
+										<minToleranceToAddict>0.8</minToleranceToAddict>
+										<existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+										<needLevelOffset>1</needLevelOffset>
+										<listOrder>30</listOrder>
+									</li>
+								</value>
+						</match>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]</xpath>
+								<value>    
+									<comps>
+										<li Class="CompProperties_Drug">
+											<chemical>Cum</chemical>
+											<addictiveness>0.050</addictiveness>
+											<minToleranceToAddict>0.8</minToleranceToAddict>
+											<existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+											<needLevelOffset>1</needLevelOffset>
+											<listOrder>30</listOrder>
+										</li>
+									</comps>
+								</value>
+						</nomatch>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/ingestible/outcomeDoers</xpath>
+					<match Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/ingestible/outcomeDoers</xpath>
+						<value>
+							<li Class="IngestionOutcomeDoer_GiveHediff">
+								<hediffDef>CumTolerance</hediffDef>
+								<severity>0.05</severity>
+								<divideByBodySize>true</divideByBodySize>
+							</li>
+							<li Class="IngestionOutcomeDoer_OffsetPsyfocus">
+								<offset>0.05</offset>
+							</li>
+						</value>
+					</match>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/ingestible</xpath>
+						<value>
+							<outcomeDoers>
+								<li Class="IngestionOutcomeDoer_GiveHediff">
+									<hediffDef>CumTolerance</hediffDef>
+									<severity>0.05</severity>
+									<divideByBodySize>true</divideByBodySize>
+								</li>
+								<li Class="IngestionOutcomeDoer_OffsetPsyfocus">
+									<offset>0.05</offset>
+								</li>
+							</outcomeDoers>
+						</value>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>	
+</Patch>

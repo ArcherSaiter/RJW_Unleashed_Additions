@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>RJW Sexperience Ideology</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PreceptDef[defName="Incestuos_Free"]/label</xpath>
+					<value>
+						<label>preferred</label>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PreceptDef[defName="Incestuos_Free"]/impact</xpath>
+					<value>
+						<impact>High</impact>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PreceptDef[defName="Incestuos_Free"]/description</xpath>
+					<value>
+						<description>Incest is advantageous and should be preferred, but other relationships are still acceptable.</description>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/PreceptDef[defName="Incestuos_Free"]/comps</xpath>
+					<match Class="PatchOperationAdd">
+						<xpath>Defs/PreceptDef[defName="Incestuos_Free"]/comps</xpath>
+						<value>
+							<li Class="PreceptComp_SelfTookMemoryThought">
+								<eventDef>RSI_IncestuosMarriage</eventDef>
+								<thought>IncestuosMarriage_Approved</thought>
+							</li>
+							<li Class="PreceptComp_SelfTookMemoryThought">
+								<eventDef>RSI_CloseRelativeMarriage</eventDef>
+								<thought>IncestuosMarriage_Approved_Close</thought>
+							</li>
+							<li Class="PreceptComp_KnowsMemoryThought">
+								<eventDef>RSI_IncestuosMarriage</eventDef>
+								<thought>Sex_Know_IncestMarriage_Approved</thought>
+							</li>
+							<li Class="PreceptComp_KnowsMemoryThought">
+								<eventDef>RSI_IncestuosSex</eventDef>
+								<thought>Sex_Know_Incest_Approved</thought>
+							</li>
+							<li Class="PreceptComp_KnowsMemoryThought">
+								<eventDef>RSI_CloseRelativeSex</eventDef>
+								<thought>Sex_Know_Incest_Approved_Close</thought>
+							</li>
+							<li Class="PreceptComp_KnowsMemoryThought">
+								<eventDef>RSI_NonIncestuosMarriage</eventDef>
+								<thought>Sex_Know_IncestMarriage_Violated_Ok</thought>
+							</li>
+							<li Class="PreceptComp_KnowsMemoryThought">
+								<eventDef>RSI_NonIncestuosSex</eventDef>
+								<thought>Sex_Know_Incest_Violated_Minor</thought>
+							</li>
+							<li Class="PreceptComp_SelfTookMemoryThought">
+								<eventDef>RSI_NonIncestuosMarriage</eventDef>
+								<thought>NonIncestuosMarriage_Ok</thought>
+							</li>
+						</value>
+					</match>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/PreceptDef[defName="Incestuos_Free"]</xpath>
+						<value>
+							<comps>
+								<li Class="PreceptComp_SelfTookMemoryThought">
+									<eventDef>RSI_IncestuosMarriage</eventDef>
+									<thought>IncestuosMarriage_Approved</thought>
+								</li>
+								<li Class="PreceptComp_SelfTookMemoryThought">
+									<eventDef>RSI_CloseRelativeMarriage</eventDef>
+									<thought>IncestuosMarriage_Approved_Close</thought>
+								</li>
+								<li Class="PreceptComp_KnowsMemoryThought">
+									<eventDef>RSI_IncestuosMarriage</eventDef>
+									<thought>Sex_Know_IncestMarriage_Approved</thought>
+								</li>
+								<li Class="PreceptComp_KnowsMemoryThought">
+									<eventDef>RSI_IncestuosSex</eventDef>
+									<thought>Sex_Know_Incest_Approved</thought>
+								</li>
+								<li Class="PreceptComp_KnowsMemoryThought">
+									<eventDef>RSI_CloseRelativeSex</eventDef>
+									<thought>Sex_Know_Incest_Approved_Close</thought>
+								</li>
+								<li Class="PreceptComp_KnowsMemoryThought">
+									<eventDef>RSI_NonIncestuosMarriage</eventDef>
+									<thought>Sex_Know_IncestMarriage_Violated_Ok</thought>
+								</li>
+								<li Class="PreceptComp_KnowsMemoryThought">
+									<eventDef>RSI_NonIncestuosSex</eventDef>
+									<thought>Sex_Know_Incest_Violated_Minor</thought>
+								</li>
+								<li Class="PreceptComp_SelfTookMemoryThought">
+									<eventDef>RSI_NonIncestuosMarriage</eventDef>
+									<thought>NonIncestuosMarriage_Ok</thought>
+								</li>
+							</comps>
+						</value>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>
